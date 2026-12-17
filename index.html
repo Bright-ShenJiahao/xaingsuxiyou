@@ -226,16 +226,16 @@ function updPlayer(){const p=P;p.st+=DT;p.iframe-=DT;p.dashCd-=DT;p.riseCd-=DT;p
    if(!inp.jump&&p.vy<-110)p.vy=-110;
    tryAct();break}
   case'atk':{const A=ATK[p.combo-1];p.vx*=.86;
-   if(p.st>=A.a0&&!p.fx){p.fx=1;slash(p.x+p.face*6,p.y-12,p.face,A.arc,A.big)}
-   if(p.st>=A.a0&&p.st<=A.a1)hitEnemies(frontBox(p,A.ox,A.w,A.h),A.dmg,p.face*A.kb,p.id,{stop:A.stop,big:A.big});
+   if(p.st>=A.a0&&!p.fx){p.fx=1;if(!isTemple())slash(p.x+p.face*6,p.y-12,p.face,A.arc,A.big)}
+   if(p.st>=A.a0&&p.st<=A.a1){const RF=isTemple()?1.6:1;hitEnemies(frontBox(p,A.ox*RF,A.w*RF,A.h*1.25),A.dmg,p.face*A.kb,p.id,{stop:A.stop,big:A.big})}
    if(p.st>=A.a1){if(p.buf>0&&p.combo<3){p.buf=0;startAtk(p.combo+1)}else if((inp.dashP||inp.jumpP||inp.riseP)&&p.st>A.a1+.02){if(inp.jumpP&&p.onGround){p.vy=-310;setP('move')}else{setP('move');tryAct()}}}
    if(p.state==='atk'&&p.st>=A.dur)setP('move');break}
   case'airatk':{p.vx+=(mx*100-p.vx)*Math.min(1,6*DT);
-   if(p.st>=.05&&!p.fx){p.fx=1;slash(p.x+p.face*5,p.y-12,p.face,[-1.7,1.5,19],0)}
-   if(p.st>=.05&&p.st<=.16)hitEnemies(frontBox(p,12,34,30),10,p.face*60,p.id,{stop:.05});
+   if(p.st>=.05&&!p.fx){p.fx=1;if(!isTemple())slash(p.x+p.face*5,p.y-12,p.face,[-1.7,1.5,19],0)}
+   if(p.st>=.05&&p.st<=.16)hitEnemies(isTemple()?frontBox(p,10,60,44):frontBox(p,12,34,30),10,p.face*60,p.id,{stop:.05});
    if(p.st>=.32||(p.onGround&&p.st>.16))setP('move');break}
-  case'rise':{p.vx*=.9;if(!p.fx){p.fx=1;slash(p.x+p.face*7,p.y-18,p.face,[2.2,-1.6,16],1,{sy:1.6})}
-   if(p.st<=.22)hitEnemies({x:p.x+p.face*6-13,y:p.y-44,w:26,h:44},16,p.face*30,p.id,{stop:.07,launch:1});
+  case'rise':{p.vx*=.9;if(!p.fx){p.fx=1;if(!isTemple())slash(p.x+p.face*7,p.y-18,p.face,[2.2,-1.6,16],1,{sy:1.6})}
+   if(p.st<=.22)hitEnemies(isTemple()?{x:p.x+p.face*10-20,y:p.y-60,w:40,h:60}:{x:p.x+p.face*6-13,y:p.y-44,w:26,h:44},16,p.face*30,p.id,{stop:.07,launch:1});
    if(p.st>=.38)setP('move');break}
   case'wave':p.vx*=.8;if(p.st>=.28)setP('move');break;
   case'dash':p.vx=p.face*280;p.vy=0;if(((p.st*60)|0)%2===0)FX.push({t:'g',e:{...p},l:.22});if(p.st>=.16){p.vx=p.face*120;setP('move')}break;
